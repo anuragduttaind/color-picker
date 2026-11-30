@@ -1,5 +1,5 @@
 {
-  "name": "colorpicker-app",
+  "name": "color-picker",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
