@@ -7,6 +7,7 @@ A small Angular app to pick a color, preview it and copy its HEX code.
 <p align="center">
   <img src="images/screenshot.png" alt="Color picker showing a teal preview and its HEX code" width="480">
 </p>
+
 ## Overview
 
 The user picks a color with the browser's color input. The app shows the color in a preview box, shows its HEX code and can copy the code to the clipboard. The app is deployed to GitHub Pages with GitHub Actions.
@@ -58,7 +59,3 @@ Angular 22 (standalone components, signals), TypeScript, CSS, Vitest, GitHub Act
 ├── angular.json
 └── package.json
 ```
-
-## License
-
-MIT
