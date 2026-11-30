@@ -1,59 +1,64 @@
-# ColorpickerApp
+# Color Picker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+A small Angular app to pick a color, preview it and copy its HEX code.
 
-## Development server
+**Live demo:** https://anuragduttaind.github.io/color-picker/
 
-To start a local development server, run:
+<p align="center">
+  <img src="images/screenshot.png" alt="Color picker showing a teal preview and its HEX code" width="480">
+</p>
+## Overview
 
-```bash
-ng serve
-```
+The user picks a color with the browser's color input. The app shows the color in a preview box, shows its HEX code and can copy the code to the clipboard. The app is deployed to GitHub Pages with GitHub Actions.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Features
 
-## Code scaffolding
+- Native color input bound to an Angular signal.
+- Live preview box and HEX code display.
+- "Copy Color" button that uses the Clipboard API.
+- Automatic deployment to GitHub Pages on every push to `main`.
+- Unit tests with Vitest.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run locally
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Requirements: Node.js 22.22 or later.
 
 ```bash
-ng build
+git clone https://github.com/anuragduttaind/color-picker.git
+cd color-picker
+npm ci
+npm start      # http://localhost:4200
+npm test       # unit tests (Vitest)
+npm run build  # production build in dist/
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Deployment
 
-## Running unit tests
+The workflow in `.github/workflows/deploy.yml` builds the app with `--base-href /color-picker/` and publishes `dist/Colorpicker-App/browser` to GitHub Pages.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Tech stack
 
-```bash
-ng test
+Angular 22 (standalone components, signals), TypeScript, CSS, Vitest, GitHub Actions, GitHub Pages.
+
+## Project structure
+
+```
+.
+├── src/
+│   ├── index.html
+│   ├── main.ts
+│   └── app/
+│       ├── app.ts        # color state and copy logic
+│       ├── app.html      # color input, preview and button
+│       ├── app.css
+│       └── app.spec.ts   # unit tests
+├── public/favicon.ico
+├── images/screenshot.png
+├── .github/workflows/deploy.yml
+├── angular.json
+└── package.json
 ```
 
-## Running end-to-end tests
+## License
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT
