@@ -16,9 +16,9 @@ The user picks a color with the browser's color input. The app shows the color i
 
 - Native color input bound to an Angular signal.
 - Live preview box and HEX code display.
-- "Copy Color" button that uses the Clipboard API.
-- Automatic deployment to GitHub Pages on every push to `main`.
-- Unit tests with Vitest.
+- "Copy Color" button that uses the Clipboard API and shows a short "Copied" message (or an error if the browser blocks it).
+- Unit tests with Vitest, including the copy success and failure cases with a mocked clipboard.
+- GitHub Actions runs the tests on every push and pull request, and deploys to GitHub Pages only when they pass.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ npm run build  # production build in dist/
 
 ## Deployment
 
-The workflow in `.github/workflows/deploy.yml` builds the app with `--base-href /color-picker/` and publishes `dist/Colorpicker-App/browser` to GitHub Pages.
+The workflow in `.github/workflows/deploy.yml` runs the unit tests, builds the app with `--base-href /color-picker/` and publishes `dist/Colorpicker-App/browser` to GitHub Pages.
 
 ## Tech stack
 

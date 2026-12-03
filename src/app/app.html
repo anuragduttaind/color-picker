@@ -3,6 +3,7 @@
 
   <input
     type="color"
+    aria-label="Choose a color"
     [value]="selectedColor()"
     (input)="onColorChange($any($event.target).value)"
   />
@@ -18,5 +19,7 @@
     HEX Code: <b>{{ selectedColor() }}</b>
   </p>
 
-  <button (click)="copyColor()">Copy Color</button>
+  <button type="button" (click)="copyColor()">Copy Color</button>
+
+  <p class="copy-message" role="status" aria-live="polite">{{ copyMessage() }}</p>
 </div>

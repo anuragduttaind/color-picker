@@ -43,3 +43,9 @@ button {
 button:hover {
     background-color: #217dbb;
 }
+.copy-message {
+    min-height: 1.5em;
+    margin-top: 12px;
+    color: #217dbb;
+    font-size: 15px;
+}
